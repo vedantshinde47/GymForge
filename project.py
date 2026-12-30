@@ -1,12 +1,33 @@
+import sys
+
 def log_workout():
-    print("Logging...")  # placeholder for now
+    print("Logging...")
     return
 
 def view_history():
-    print("History...")  # placeholder for now
+    print("History...")  
     return
 
 def main():
+
+    if len(sys.argv) > 2:
+        print("Invalid number of arguments.")
+        return
+
+    if len(sys.argv) == 2:
+        flag = sys.argv[1].lower()
+
+        if flag == "--h":
+            print("GymForge logs your workouts and shows your workout history.")
+        elif flag == "--u":
+            print("Usage:")
+            print("python project.py        start the menu")
+            print("python project.py --h    show help")
+            print("python project.py --u    show usage")
+        else:
+            print("Invalid flag: use --h or --u.")
+        return
+    
     while True:
 
         print("\n----Welcome to GymForge----\n")
