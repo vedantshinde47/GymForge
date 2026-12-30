@@ -1,12 +1,6 @@
 import sys
 
-def log_workout():
-    print("Logging...")
-    return
-
-def view_history():
-    print("History...")  
-    return
+from logger import log_workout, view_history
 
 def main():
 
