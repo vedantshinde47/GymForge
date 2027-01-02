@@ -21,3 +21,13 @@ def save_workout(exercise, weight, sets, reps):
     "sets": sets,
     "reps": reps
 })
+
+def load_workouts():
+    
+    try: 
+        with open(FILE, "r", newline="") as f:
+            return list(csv.DictReader(f))
+
+
+    except FileNotFoundError:
+        return []

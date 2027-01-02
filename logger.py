@@ -1,5 +1,5 @@
 from validators import validate_exercise, validate_weight, validate_count
-from storage import save_workout
+from storage import save_workout, load_workouts
 
 def log_workout():
     try:
@@ -20,5 +20,11 @@ def log_workout():
     print("Workout saved.")
 
 def view_history():
-    print("History...")  
-    return
+    workouts = load_workouts()
+
+    if not workouts:
+        print("No workouts logged yet.")
+        return
+
+    for row in workouts:
+        print(f"{row['date']} | {row['exercise']} | {row['sets']} x {row['reps']} @ {row['weight']} kg")
