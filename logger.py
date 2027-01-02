@@ -1,4 +1,5 @@
 from validators import validate_exercise, validate_weight, validate_count
+from storage import save_workout
 
 def log_workout():
     try:
@@ -15,7 +16,8 @@ def log_workout():
         return  
 
     print(f"{sets} x {reps} {exercise} @ {weight} Kg")
-
+    save_workout(exercise, weight, sets, reps)
+    print("Workout saved.")
 
 def view_history():
     print("History...")  
